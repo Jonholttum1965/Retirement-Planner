@@ -213,6 +213,14 @@ details.g-sec[open]>summary{border-bottom:1px solid var(--line);margin-bottom:10
 .g-body ul{margin:6px 0;padding-left:18px}
 .g-body li{margin:3px 0}
 .g-body b{color:var(--pine)}
+.h-dot.acc-on{cursor:pointer;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12),0 0 0 2px #fff,0 0 0 3px var(--gold)}
+.hold-tile{position:relative}
+.ht-acc{position:absolute;top:6px;right:6px;background:none;border:none;cursor:pointer;font-size:13px;line-height:1;padding:3px}
+.ht-acc.lk{opacity:.45;filter:grayscale(1)}
+.ht-acc.none{opacity:.35}
+.acc-row{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;font-size:13px;display:flex;flex-direction:column;gap:6px}
+.acc-lbl{display:inline-block;min-width:78px;color:var(--ink-soft);font-size:11.5px;text-transform:uppercase;letter-spacing:.04em}
+.acc-row .mono{font-family:var(--mono);word-break:break-all}
 .modal{background:var(--card);border-radius:16px;max-width:620px;width:100%;padding:26px 28px 22px;position:relative;border-top:5px solid var(--gold);box-shadow:0 20px 60px rgba(12,40,35,.35)}
 .modal h3{font-size:20px;margin-bottom:4px;padding-right:36px}
 .modal .m-status{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:12px 0 16px;padding:10px 12px;background:var(--paper);border-radius:10px;font-size:13px;font-weight:600}
@@ -362,6 +370,104 @@ header{padding-top:calc(26px + env(safe-area-inset-top))}
 }
 .mobile-total{display:none;font-family:var(--mono);font-weight:600;font-size:15px;color:var(--pine);padding:4px 2px 0}
 .print-only{display:none}
+
+/* ================= modern layer (visual refresh, Dec 2026) ================= */
+:root{--sh-1:0 1px 2px rgba(12,40,35,.04),0 3px 10px rgba(12,40,35,.05);--sh-2:0 24px 70px rgba(12,40,35,.38),0 4px 16px rgba(12,40,35,.16);--ring:0 0 0 3px rgba(185,138,47,.22)}
+body{-webkit-tap-highlight-color:transparent}
+html{scroll-padding-top:66px}
+section{scroll-margin-top:66px;padding:38px 0}
+section h2{font-size:clamp(22px,2.4vw,27px);letter-spacing:-.01em;margin-bottom:6px}
+.section-sub{font-size:13.5px;margin-bottom:20px}
+
+/* header + sticky nav */
+header{padding:24px 0 20px}
+.navbar{position:sticky;top:0;z-index:40;background:rgba(12,40,35,.92);backdrop-filter:blur(12px) saturate(1.3);-webkit-backdrop-filter:blur(12px) saturate(1.3);border-bottom:1px solid rgba(255,255,255,.08)}
+.navbar nav{margin:0;padding:7px 0;align-items:center}
+nav a{border-radius:999px;padding:8px 15px}
+nav a:hover,nav a:focus-visible{background:#1D4B41;color:#fff;border-radius:999px}
+nav a.active{background:var(--gold);color:#13241F}
+nav a.active:hover,nav a.active:focus-visible{background:#C79939;color:#13241F}
+.countdown{align-items:center;background:rgba(255,255,255,.05)}
+
+/* tuner band: depth + quiet glass cells */
+.tuner{background:radial-gradient(130% 170% at 12% -12%,#1B4C41 0%,var(--pine) 50%,#0F3129 100%);border-top-color:rgba(255,255,255,.08)}
+.tuner-grid{align-items:stretch}
+.tuner-grid>div{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:16px 18px 18px}
+.tuner label{text-transform:none;letter-spacing:0;font-size:12.5px;font-weight:600;color:#9FB8AD}
+.tuner .sub,.stat .sub{color:#93ACA1}
+input[type=range]{-webkit-appearance:none;appearance:none;background:transparent;height:26px}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:999px;background:rgba(255,255,255,.25)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--gold);border:3px solid #F3EEDF;margin-top:-8px;box-shadow:0 2px 6px rgba(0,0,0,.35);cursor:pointer}
+input[type=range]::-moz-range-track{height:6px;border-radius:999px;background:rgba(255,255,255,.25)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--gold);border:3px solid #F3EEDF;cursor:pointer}
+input[type=range]:focus-visible{outline:none}
+input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 2px 6px rgba(0,0,0,.35),0 0 0 4px rgba(185,138,47,.35)}
+
+/* unified input system (now covers email, url, password, date, month) */
+input[type=number],input[type=text],input[type=email],input[type=url],input[type=password],input[type=date],input[type=month],select,.modal textarea{font-family:var(--mono);font-size:13.5px;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);width:100%;transition:border-color .12s ease,box-shadow .12s ease}
+.modal textarea{font-family:var(--body)}
+input[type=number]:hover,input[type=text]:hover,input[type=email]:hover,input[type=url]:hover,input[type=password]:hover,input[type=date]:hover,input[type=month]:hover,select:hover{border-color:#B9C8BD}
+input[type=number]:focus-visible,input[type=text]:focus-visible,input[type=email]:focus-visible,input[type=url]:focus-visible,input[type=password]:focus-visible,input[type=date]:focus-visible,input[type=month]:focus-visible,select:focus-visible,.modal textarea:focus-visible{outline:none;border-color:var(--gold);box-shadow:var(--ring)}
+select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%235A6963' stroke-width='1.8' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 11px center;padding-right:30px}
+input[type=date]::-webkit-calendar-picker-indicator,input[type=month]::-webkit-calendar-picker-indicator{opacity:.55;cursor:pointer}
+.tile input[type=date],.due-lbl input[type=date],.modal .m-status input[type=date]{padding:5px 8px;border-radius:8px}
+.age-input,.oo-note{transition:none;box-shadow:none!important}
+.age-input{border:none;border-bottom:2px dashed var(--gold);border-radius:0;background:transparent;width:2.4ch;padding:0 0 2px;font:inherit;color:inherit}
+
+/* buttons */
+button{border-radius:10px;transition:background .12s ease,border-color .12s ease,color .12s ease,transform .06s ease;box-shadow:0 1px 2px rgba(12,40,35,.10)}
+button:active{transform:translateY(1px)}
+button.ghost,button.danger,.view-toggle button,.filter-chips button,.tile .x,.table-filter .tf-clear,.hold-tile .ht-addnote,.ht-acc{box-shadow:none}
+button.ghost:hover{background:#EEF4EF;border-color:#2C5A4E}
+button.small{border-radius:8px}
+
+/* surfaces */
+.card{border-radius:16px;border-color:#E2E8E1;box-shadow:var(--sh-1)}
+.kpi{border-radius:14px;box-shadow:var(--sh-1)}
+.kpi .v{font-size:23px}
+.kpi .l{text-transform:none;letter-spacing:0;font-size:12px;font-weight:600;margin-top:4px}
+.tile{border-radius:14px;box-shadow:var(--sh-1)}
+.hold-tile{border-radius:14px}
+.note,.action-alert{border-radius:14px}
+.count-tile{border-radius:16px;box-shadow:0 4px 16px rgba(12,40,35,.22)}
+.count-tile .ct-label{letter-spacing:.06em}
+details.set-sec,details.g-sec{border-radius:14px}
+.arch-row{border-radius:12px}
+
+/* tables: quieter headers, sentence case */
+th{text-transform:none;letter-spacing:0;font-size:12px;font-weight:600;border-bottom:1.5px solid var(--line)}
+tr.grp td{text-transform:none;letter-spacing:.01em;font-size:11.5px}
+.hgrp-head{text-transform:none;letter-spacing:.01em;font-size:11.5px}
+.table-filter label{text-transform:none;letter-spacing:0;font-size:11.5px}
+.modal .m-notes-label{text-transform:none;letter-spacing:0;font-size:12px}
+.acc-lbl{text-transform:none;letter-spacing:0;font-size:12px;min-width:80px}
+.tile .badge{text-transform:none;letter-spacing:0;font-size:11px}
+
+/* modals: depth + entrance */
+.modal{border-radius:20px;box-shadow:var(--sh-2)}
+.modal-overlay{background:rgba(12,40,35,.45);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+.modal-overlay.open .modal{animation:mIn .18s ease-out}
+@keyframes mIn{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+.tile input[type=checkbox]{width:20px;height:20px}
+.tile .t-name{padding-right:16px}
+
+/* scrollbars (desktop pointers only) */
+@media(pointer:fine){
+  ::-webkit-scrollbar{width:11px;height:11px}
+  ::-webkit-scrollbar-thumb{background:#BFCCC2;border-radius:8px;border:3px solid var(--paper)}
+  ::-webkit-scrollbar-thumb:hover{background:#A3B8AC}
+  ::-webkit-scrollbar-track{background:transparent}
+}
+
+/* phone ergonomics: 16px inputs stop iOS focus-zoom */
+@media(max-width:700px){
+  input[type=number],input[type=text],input[type=email],input[type=url],input[type=password],input[type=date],input[type=month],select,.modal textarea{font-size:16px}
+  #holdingsTable td[data-label]::before{text-transform:none;letter-spacing:0}
+  .navbar nav{padding:5px 0}
+  .view-toggle{align-self:flex-start}
+  nav a{padding:10px 14px;border-radius:999px}
+  .tuner-grid>div{padding:14px 15px 16px}
+}
 @media print{.print-only{display:block;font-size:11px;color:#000;margin-top:4px}}
 </style>
 </head>
@@ -375,7 +481,12 @@ header{padding-top:calc(26px + env(safe-area-inset-top))}
     </div>
     <div id="planFor" style="font-size:13px;color:#A8BFB5;margin-top:6px"></div>
     <div id="printFor" class="print-only"></div>
-    <nav class="no-print">
+  </div>
+</header>
+
+<div class="navbar no-print">
+  <div class="wrap">
+    <nav>
       <a href="#portfolio">Portfolio</a>
       <a href="#plan">Plan &amp; tax levers</a>
       <a href="#actions">Actions</a>
@@ -386,7 +497,7 @@ header{padding-top:calc(26px + env(safe-area-inset-top))}
       <span id="appVer" class="nav-ver" title="App version — set in Settings"></span>
     </nav>
   </div>
-</header>
+</div>
 
 <!-- ============ INCOME TUNER (signature) ============ -->
 <div class="tuner">
@@ -672,6 +783,19 @@ header{padding-top:calc(26px + env(safe-area-inset-top))}
   </div>
 </div>
 
+<div class="modal-overlay no-print" id="accOverlay" role="dialog" aria-modal="true" aria-labelledby="accTitle" style="z-index:60">
+  <div class="modal" style="max-width:480px">
+    <button class="m-close" id="accClose" aria-label="Close">✕</button>
+    <h3 id="accTitle">Access</h3>
+    <div id="accBody" style="margin-top:10px"></div>
+    <div class="row" style="justify-content:flex-end;gap:10px;margin-top:14px">
+      <span id="accMsg" class="hint" style="margin-right:auto"></span>
+      <button class="ghost" id="accEdit" type="button">Edit in Settings</button>
+    </div>
+    <div class="m-foot">Shown from the unlocked vault — it re-locks after 10 minutes, or lock it now in Settings.</div>
+  </div>
+</div>
+
 <div class="modal-overlay no-print" id="guideOverlay" role="dialog" aria-modal="true" aria-labelledby="guideTitle" style="z-index:60">
   <div class="modal" style="max-width:720px">
     <button class="m-close" id="guideClose" aria-label="Close guide">✕</button>
@@ -722,10 +846,11 @@ header{padding-top:calc(26px + env(safe-area-inset-top))}
     </div></details>
 
     <details class="g-sec"><summary>8 · Settings reference</summary><div class="g-body">
-      Grouped into collapsible areas: <b>You</b>, <b>Spouse / partner</b>, <b>Display &amp; app</b>, <b>Action alerts</b>, <b>Plan horizon</b>.
+      Grouped into collapsible areas: <b>You</b>, <b>Spouse / partner</b>, <b>Display &amp; app</b>, <b>Action alerts</b>, <b>Access information (encrypted)</b>, <b>Plan horizon</b>.
       <ul><li>Retirement dates drive the countdown, salary cut-off and drawdown start — each of you can have your own.</li>
       <li>Pensions in payment and ranged other income (e.g. part-time work) are taxed and prorated by month.</li>
-      <li>The <b>app version label</b> appears in the menu bar — handy for telling copies apart.</li></ul>
+      <li>The <b>app version label</b> appears in the menu bar — handy for telling copies apart.</li>
+      <li><b>Access information</b> — per-holding website, username and password, encrypted in-browser with AES-256 under a passphrase only you know. Email addresses stay hidden and uneditable until the vault is unlocked. While unlocked (10 minutes, or until locked), the key icon on a holding tile or its colour dot in the holdings table shows that holding’s website, username and password. There is no recovery for a forgotten passphrase.</li></ul>
     </div></details>
 
     <details class="g-sec"><summary>9 · Reports, backups and resets</summary><div class="g-body">
@@ -821,6 +946,11 @@ header{padding-top:calc(26px + env(safe-area-inset-top))}
       <div class="field"><label for="s_alert2">2nd Alert &#8212; days before due</label><input type="number" id="s_alert2" min="0" max="60" step="1"></div>
     </div>
     <div class="hint" style="margin-bottom:12px">The 1st Alert turns action tiles amber and drives the &#8220;due soon&#8221; banner and email summary. Both alerts become reminders in the calendar (.ics) export, plus one on the due day itself. The 2nd Alert must not exceed the 1st; set it to 0 to skip it.</div>
+    </details>
+
+    <details class="set-sec" data-sec="vault"><summary>Access information (encrypted)</summary>
+    <div id="vaultBody"></div>
+    <div class="hint" style="margin:8px 0 12px">Website, username and password for each holding, protected with AES-256 encryption done entirely in your browser — nothing is ever sent anywhere. Unlocking also reveals the email addresses above and, for 10 minutes, lets you open each holding’s sign-in details from the Portfolio — the &#128273; icon on tiles, or the colour dot in the table.</div>
     </details>
 
     <details class="set-sec" data-sec="plan"><summary>Plan horizon</summary>
@@ -1012,6 +1142,7 @@ function normalizeState(){
   if(S.holdingsView!=="tile")S.holdingsView="line";
   if(S.liveCollapsed===undefined)S.liveCollapsed=false;
   if(typeof S.appVersion!=="string")S.appVersion="";
+  if(!(S.vault&&S.vault.salt&&S.vault.iv&&S.vault.data))S.vault=null;
   if(!S.setOpen||typeof S.setOpen!=="object")S.setOpen={you:true};
   S.alert1=Math.min(60,Math.max(1,parseInt(S.alert1)||10));
   S.alert2=Math.min(S.alert1,Math.max(0,parseInt(S.alert2===undefined?5:S.alert2)||0));
@@ -1347,7 +1478,7 @@ function render(){
       tb.appendChild(trg);
     }
     const tr=document.createElement("tr");
-    tr.innerHTML=`<td class="h-name" data-label="Holding"><span class="h-dot" style="background:${(WRAP[h.wrap]||WRAP.cash).hex}" title="${(WRAP[h.wrap]||WRAP.cash).label}" aria-hidden="true"></span><input type="text" data-i="${i}" data-k="name" value="${h.name.replace(/"/g,'&quot;')}" aria-label="Holding name" title="What this money is — free text, e.g. provider or fund name"></td>
+    tr.innerHTML=`<td class="h-name" data-label="Holding"><span class="h-dot${vaultOpen()?" acc-on":""}" style="background:${(WRAP[h.wrap]||WRAP.cash).hex}" title="${vaultOpen()?"View access information for this holding":(WRAP[h.wrap]||WRAP.cash).label}" data-acc="${i}"${vaultOpen()?' role="button" tabindex="0" aria-label="View access information"':' aria-hidden="true"'}></span><input type="text" data-i="${i}" data-k="name" value="${h.name.replace(/"/g,'&quot;')}" aria-label="Holding name" title="What this money is — free text, e.g. provider or fund name"></td>
       <td class="h-wrap" data-label="Wrapper"><select data-i="${i}" data-k="wrap" aria-label="Wrapper" title="Tax wrapper — decides how and when withdrawals are taxed">${Object.keys(WRAP).map(w=>`<option value="${w}"${w===h.wrap?" selected":""}>${WRAP[w].label}</option>`).join("")}</select></td>
       ${couple?`<td data-label="Owner"><select data-i="${i}" data-k="owner" aria-label="Owner" title="Whose name it’s held in — decides whose tax allowances it uses"><option value="p1"${ownerOf(h)==="p1"?" selected":""}>${n1}</option><option value="p2"${ownerOf(h)==="p2"?" selected":""}>${n2}</option><option value="joint"${ownerOf(h)==="joint"?" selected":""}>Joint</option></select></td>`:""}
       <td data-label="Starts"><input type="month" data-i="${i}" data-k="start" value="${h.start||"2026-06"}" min="2026-06" max="2060-12" style="min-width:130px" aria-label="Start date" title="Month this money joins the plan — it’s excluded from the simulation before then"></td>
@@ -1373,8 +1504,11 @@ function render(){
         htm+=`<div class="hgrp-head"><span><span class="h-dot" style="background:${WRAP[cw].hex};width:9px;height:9px"></span>${WRAP[cw].label}</span><span class="grp-sub">${fmt(grpSub(cw))}</span></div><div class="hold-tiles">`;
       }
       const ownLbl=couple?(ownerOf(x)==="p2"?n2:ownerOf(x)==="joint"?"Joint":n1):"";
+      const accBtn=vaultOpen()
+        ?'<button type="button" class="ht-acc no-print'+(VROWS.some(r=>r.hold===x.name)?'':' none')+'" data-acc="'+i+'" title="'+(VROWS.some(r=>r.hold===x.name)?'View access information':'No access entry yet \u2014 open to add one')+'">\ud83d\udd11</button>'
+        :(vaultSet()?'<button type="button" class="ht-acc lk no-print" data-acclock="1" title="Access info \u2014 unlock the vault in Settings">\ud83d\udd12</button>':'');
       htm+=`<div class="hold-tile" data-he="${i}" tabindex="0" role="button" aria-label="Edit ${String(x.name).replace(/"/g,'&quot;')}" style="border-top-color:${(WRAP[x.wrap]||WRAP.cash).hex}">
-        <div class="ht-name">${String(x.name).replace(/</g,"&lt;")}</div>
+        ${accBtn}<div class="ht-name">${String(x.name).replace(/</g,"&lt;")}</div>
         <div class="ht-val">${fmt(+x.value||0)}</div>
         <div class="ht-meta">${(+x.growth).toFixed(1)}%/yr \u00B7 from ${x.start||"\u2014"}${ownLbl?" \u00B7 "+ownLbl:""}</div>
         ${String(x.note||"").trim()?`<div class="ht-note">${linkify(x.note)}</div>`:`<button type="button" class="ht-addnote no-print" data-addnote="${i}">+ Add note</button>`}
@@ -1719,6 +1853,8 @@ document.body.addEventListener("click",e=>{
   if(t.id==="viewLine"||t.id==="viewTile"){S.holdingsView=t.id==="viewTile"?"tile":"line";render();return;}
   if(t.closest&&t.closest(".ht-note a"))return;        /* let note links open normally */
   if(t.dataset.addnote!==undefined){openHoldEdit(+t.dataset.addnote);setTimeout(()=>{const n=document.getElementById("he_note");if(n)n.focus();},0);return;}
+  if(t.dataset.acclock!==undefined){S.setOpen=S.setOpen||{};S.setOpen.vault=true;openSettings();return;}
+  if(t.dataset.acc!==undefined){if(vaultOpen())showAcc(+t.dataset.acc);return;}
   const ht=t.closest&&t.closest("[data-he]");
   if(ht){openHoldEdit(+ht.dataset.he);return;}
   if(t.dataset.est!==undefined){openEst(+t.dataset.est);return;}
@@ -1867,6 +2003,7 @@ document.body.addEventListener("keydown",e=>{
     const h2=e.target.closest&&e.target.closest("main>section>h2");
     if(h2&&e.target===h2){e.preventDefault();const sec=h2.parentElement;S.collapse.closed[sec.id]=!S.collapse.closed[sec.id];applyCollapse();scheduleSave();return;}
   }
+  if(e.target.dataset&&e.target.dataset.acc!==undefined&&(e.key==="Enter"||e.key===" ")){e.preventDefault();if(vaultOpen())showAcc(+e.target.dataset.acc);return;}
   const htile=e.target.closest&&e.target.closest("[data-he]");
   if(htile&&(e.key==="Enter"||e.key===" ")&&e.target===htile){e.preventDefault();openHoldEdit(+htile.dataset.he);return;}
   const tile=e.target.closest&&e.target.closest("[data-open]");
@@ -2107,7 +2244,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.getElement
 /* ---------- settings ---------- */
 const setOverlay=document.getElementById("settingsOverlay");
 function openSettings(){renderSettingsControls();setOverlay.classList.add("open");document.getElementById("settingsClose").focus();}
-function closeSettings(){setOverlay.classList.remove("open");}
+function closeSettings(){setOverlay.classList.remove("open");render();}
 document.getElementById("openSettings").addEventListener("click",e=>{e.preventDefault();openSettings();});
 document.getElementById("openSettingsInline").addEventListener("click",openSettings);
 document.getElementById("settingsClose").addEventListener("click",closeSettings);
@@ -2138,6 +2275,13 @@ function renderSettingsControls(){
   const a1=document.getElementById("s_alert1");if(a1)a1.value=S.alert1;
   const a2=document.getElementById("s_alert2");if(a2)a2.value=S.alert2;
   document.querySelectorAll("details.set-sec").forEach(d=>{d.open=!!(S.setOpen&&S.setOpen[d.dataset.sec]);});
+  const vLockEmails=vaultSet()&&!vaultOpen();
+  [["s_p1_email",ST.p1.email],["s_p2_email",ST.p2.email]].forEach(pair=>{
+    const f=document.getElementById(pair[0]);if(!f)return;
+    f.disabled=vLockEmails;
+    if(vLockEmails)f.value=maskEmail(pair[1]||"");
+  });
+  renderVault();
   document.getElementById("spouseBlock").classList.toggle("off",!ST.couple);
   ["p1","p2"].forEach(pk=>{
     const box=document.getElementById("pips_"+pk);if(!box)return;
@@ -2296,6 +2440,169 @@ function retDateOf(P){
   const d=parseInt(s.slice(8,10))||new Date(y,m,0).getDate();
   return new Date(y,m-1,d,17,0,0);
 }
+/* ---------- encrypted access vault — AES-256-GCM, key derived from a passphrase (PBKDF2, 310k rounds) ---------- */
+let VKEY=null,VROWS=null,VSALT=null,VTIMER=null;
+function vTouch(){if(VTIMER)clearTimeout(VTIMER);VTIMER=setTimeout(()=>{if(vaultOpen())vaultLock();},600000);}
+const vaultSet=()=>!!(S.vault&&S.vault.data);
+const vaultOpen=()=>!!VKEY;
+const vB64=a=>btoa(String.fromCharCode.apply(null,new Uint8Array(a)));
+const vUn64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+function maskEmail(v){if(!v)return"";const at=v.indexOf("@");if(at<1)return"•••";const d=v.slice(at+1),dot=d.lastIndexOf(".");return v[0]+"•••@"+(d[0]||"")+"•••"+(dot>0?d.slice(dot):"");}
+async function vKeyFrom(pass,salt){
+  const km=await crypto.subtle.importKey("raw",new TextEncoder().encode(pass),"PBKDF2",false,["deriveKey"]);
+  return crypto.subtle.deriveKey({name:"PBKDF2",salt:salt,iterations:310000,hash:"SHA-256"},km,{name:"AES-GCM",length:256},false,["encrypt","decrypt"]);
+}
+async function vaultStore(){
+  const iv=crypto.getRandomValues(new Uint8Array(12));
+  const ct=await crypto.subtle.encrypt({name:"AES-GCM",iv:iv},VKEY,new TextEncoder().encode(JSON.stringify(VROWS)));
+  S.vault={salt:vB64(VSALT),iv:vB64(iv),data:vB64(ct)};
+  vTouch();scheduleSave();
+}
+async function vaultCreate(pass){
+  VSALT=crypto.getRandomValues(new Uint8Array(16));
+  VKEY=await vKeyFrom(pass,VSALT);VROWS=[];vTouch();
+  await vaultStore();
+}
+async function vaultUnlock(pass){
+  try{
+    const salt=vUn64(S.vault.salt);
+    const key=await vKeyFrom(pass,salt);
+    const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:vUn64(S.vault.iv)},key,vUn64(S.vault.data));
+    VROWS=JSON.parse(new TextDecoder().decode(pt));VKEY=key;VSALT=salt;vTouch();
+    return true;
+  }catch(e){return false;}
+}
+function vaultLock(){VKEY=null;VROWS=null;VSALT=null;if(VTIMER){clearTimeout(VTIMER);VTIMER=null;}closeAcc();renderSettingsControls();render();}
+function vEsc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");}
+function renderVault(){
+  const el=document.getElementById("vaultBody");if(!el)return;
+  if(!(typeof window!=="undefined"&&window.crypto&&window.crypto.subtle)){el.innerHTML='<div class="hint">This browser can’t provide encryption here, so the vault is unavailable.</div>';return;}
+  if(!vaultSet()&&!vaultOpen()){
+    el.innerHTML='<div class="hint" style="margin-bottom:8px">Choose a passphrase to create the vault. It encrypts everything stored here; <b>there is no recovery</b> — a forgotten passphrase means erasing the vault and starting again.</div>'
+    +'<div class="set-grid"><div class="field"><label>Choose a passphrase</label><input type="password" id="vPass1" autocomplete="new-password" title="At least 8 characters — a few random words work well"></div>'
+    +'<div class="field"><label>Repeat it</label><input type="password" id="vPass2" autocomplete="new-password" title="Type the same passphrase again"></div></div>'
+    +'<button class="ghost" id="vCreate" type="button">Create vault</button> <span id="vMsg" class="hint"></span>';
+    return;
+  }
+  if(!vaultOpen()){
+    el.innerHTML='<div class="field"><label for="vPass">Passphrase</label><input type="password" id="vPass" autocomplete="current-password" style="max-width:240px" title="The vault passphrase you chose — unlocks this table and the email addresses"></div>'
+    +'<div class="row" style="gap:8px;flex-wrap:wrap"><button class="ghost" id="vUnlock" type="button">Unlock</button>'
+    +'<button class="ghost" id="vErase" type="button" style="border-color:var(--coral);color:var(--coral)">Forgot — erase vault</button>'
+    +'<span id="vMsg" class="hint"></span></div>'
+    +'<div class="hint" style="margin-top:6px">Stays unlocked for 10 minutes (or until you lock it), so you can view access details from the Portfolio too.</div>';
+    return;
+  }
+  const holdOpts=sel=>'<option value="">—</option>'+S.holdings.map(x=>'<option value="'+vEsc(x.name)+'"'+(x.name===sel?" selected":"")+'>'+vEsc(x.name)+'</option>').join("");
+  el.innerHTML='<div style="overflow-x:auto"><table style="width:100%;font-size:12.5px"><thead><tr><th>Holding</th><th>Website</th><th>Username</th><th>Password</th><th></th></tr></thead><tbody>'
+  +VROWS.map(function(r,i){return '<tr>'
+    +'<td><select data-vk="hold" data-vi="'+i+'" title="Which holding this sign-in belongs to">'+holdOpts(r.hold)+'</select></td>'
+    +'<td style="white-space:nowrap"><input type="url" data-vk="url" data-vi="'+i+'" value="'+vEsc(r.url)+'" placeholder="https://…" style="max-width:150px" title="Provider website or login page">'+(r.url?' <a href="'+vEsc(r.url)+'" target="_blank" rel="noopener" title="Open site in a new tab">↗</a>':'')+'</td>'
+    +'<td><input type="text" data-vk="user" data-vi="'+i+'" value="'+vEsc(r.user)+'" autocomplete="off" style="max-width:130px" title="Username or account number"></td>'
+    +'<td style="white-space:nowrap"><input type="'+(r.show?"text":"password")+'" data-vk="pass" data-vi="'+i+'" value="'+vEsc(r.pass)+'" autocomplete="off" style="max-width:120px" title="Stored encrypted — never leaves this device"><button class="small ghost" data-veye="'+i+'" type="button" title="Show / hide password">\ud83d\udc41</button></td>'
+    +'<td><button class="small ghost" data-vdel="'+i+'" type="button" title="Delete this entry">✕</button></td>'
+    +'</tr>';}).join("")
+  +'</tbody></table></div>'
+  +'<div class="row" style="gap:8px;margin:10px 0 10px;flex-wrap:wrap">'
+  +'<button class="ghost" id="vAdd" type="button" title="Add a new access entry">+ Add entry</button>'
+  +'<button class="ghost" id="vLock" type="button" title="Re-lock the vault now">Lock vault</button>'
+  +'<button class="ghost" id="vChange" type="button" title="Re-encrypt the vault under a new passphrase">Change passphrase</button></div>'
+  +'<div id="vChangeRow" style="display:none" class="set-grid"><div class="field"><label>New passphrase</label><input type="password" id="vNew1" autocomplete="new-password"></div>'
+  +'<div class="field"><label>Repeat</label><input type="password" id="vNew2" autocomplete="new-password"></div>'
+  +'<div><button class="ghost" id="vNewGo" type="button">Apply</button></div></div>'
+  +'<span id="vMsg" class="hint"></span>'
+  +'<div class="hint" style="margin-top:4px">Saved automatically (encrypted) as you edit. The vault travels inside your scenario JSON and “Download app + data” — still encrypted.</div>';
+}
+let accIdx=null,accShow={};
+function showAcc(i){
+  const x=S.holdings[i];if(!x||!vaultOpen())return;
+  accIdx=i;
+  document.getElementById("accTitle").textContent="Access — "+x.name;
+  const rows=VROWS.map((r,j)=>({r:r,j:j})).filter(e=>e.r.hold===x.name);
+  const body=document.getElementById("accBody");
+  if(!rows.length){
+    body.innerHTML='<div class="hint">No access entry is linked to this holding yet — add one in Settings → Access information, and pick “'+vEsc(x.name)+'” in its Holding column.</div>';
+  }else{
+    body.innerHTML=rows.map(e=>{
+      const r=e.r,sh=!!accShow[e.j];
+      return '<div class="acc-row">'
+      +(r.url?'<div><span class="acc-lbl">Website</span><a href="'+vEsc(r.url)+'" target="_blank" rel="noopener">'+vEsc(r.url)+'</a></div>':'')
+      +'<div><span class="acc-lbl">Username</span><span class="mono">'+vEsc(r.user||"—")+'</span>'+(r.user?' <button class="small ghost" data-acpy="u'+e.j+'" type="button" title="Copy username">Copy</button>':'')+'</div>'
+      +'<div><span class="acc-lbl">Password</span><span class="mono">'+(sh?vEsc(r.pass||"—"):"••••••••")+'</span> <button class="small ghost" data-aeye="'+e.j+'" type="button" title="Show / hide password">'+(sh?"Hide":"Show")+'</button>'+(r.pass?' <button class="small ghost" data-acpy="p'+e.j+'" type="button" title="Copy password">Copy</button>':'')+'</div>'
+      +'</div>';
+    }).join("");
+  }
+  document.getElementById("accOverlay").classList.add("open");
+  vTouch();
+}
+function closeAcc(){const ov=document.getElementById("accOverlay");if(ov&&ov.classList)ov.classList.remove("open");accIdx=null;accShow={};const m=document.getElementById("accMsg");if(m)m.textContent="";}
+(function(){
+  const ao=document.getElementById("accOverlay");if(!ao||!ao.addEventListener)return;
+  document.getElementById("accClose").addEventListener("click",closeAcc);
+  ao.addEventListener("click",e=>{if(e.target===ao)closeAcc();});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&ao.classList.contains("open"))closeAcc();});
+  document.getElementById("accEdit").addEventListener("click",()=>{closeAcc();S.setOpen=S.setOpen||{};S.setOpen.vault=true;openSettings();});
+  document.getElementById("accBody").addEventListener("click",async e=>{
+    const t=e.target;
+    if(t.dataset&&t.dataset.aeye!==undefined){accShow[+t.dataset.aeye]=!accShow[+t.dataset.aeye];if(accIdx!==null)showAcc(accIdx);return;}
+    if(t.dataset&&t.dataset.acpy!==undefined&&vaultOpen()){
+      const j=+t.dataset.acpy.slice(1),r=VROWS[j];if(!r)return;
+      const v=t.dataset.acpy[0]==="u"?r.user:r.pass;
+      try{await navigator.clipboard.writeText(v||"");document.getElementById("accMsg").textContent="✓ Copied — paste it where needed.";}
+      catch(err){document.getElementById("accMsg").textContent="Couldn’t copy here — use Show and copy by hand.";}
+      return;
+    }
+  });
+})();
+(function(){
+  const vb=document.getElementById("vaultBody");if(!vb||!vb.addEventListener)return;
+  const vMsg=t=>{const m=document.getElementById("vMsg");if(m)m.textContent=t;};
+  vb.addEventListener("click",async e=>{
+    const t=e.target;
+    if(t.id==="vCreate"){
+      const p1=document.getElementById("vPass1").value,p2=document.getElementById("vPass2").value;
+      if(p1.length<8){vMsg("Use at least 8 characters.");return;}
+      if(p1!==p2){vMsg("Passphrases don’t match.");return;}
+      await vaultCreate(p1);renderSettingsControls();render();return;
+    }
+    if(t.id==="vUnlock"){
+      vMsg("Checking…");
+      const ok=await vaultUnlock(document.getElementById("vPass").value);
+      if(!ok){vMsg("Wrong passphrase.");return;}
+      renderSettingsControls();render();return;
+    }
+    if(t.id==="vErase"){
+      if(!await appConfirm("<strong>Erase the vault?</strong><br><br>Every stored website, username and password is deleted. Without the passphrase they cannot be recovered — erasing is the only way to start again.",{okLabel:"Erase vault"}))return;
+      S.vault=null;vaultLock();scheduleSave();return;
+    }
+    if(t.id==="vAdd"){VROWS.push({hold:"",url:"",user:"",pass:""});await vaultStore();renderVault();return;}
+    if(t.id==="vLock"){vaultLock();return;}
+    if(t.id==="vChange"){const r=document.getElementById("vChangeRow");r.style.display=(r.style.display==="none")?"grid":"none";return;}
+    if(t.id==="vNewGo"){
+      const p1=document.getElementById("vNew1").value,p2=document.getElementById("vNew2").value;
+      if(p1.length<8){vMsg("Use at least 8 characters.");return;}
+      if(p1!==p2){vMsg("Passphrases don’t match.");return;}
+      VSALT=crypto.getRandomValues(new Uint8Array(16));VKEY=await vKeyFrom(p1,VSALT);
+      await vaultStore();vMsg("Passphrase changed.");
+      document.getElementById("vChangeRow").style.display="none";return;
+    }
+    if(t.dataset&&t.dataset.veye!==undefined){const r=VROWS[+t.dataset.veye];if(r){r.show=!r.show;renderVault();}return;}
+    if(t.dataset&&t.dataset.vdel!==undefined){
+      if(!await appConfirm("Delete this access entry?",{okLabel:"Delete"}))return;
+      VROWS.splice(+t.dataset.vdel,1);await vaultStore();renderVault();return;
+    }
+  });
+  vb.addEventListener("change",async e=>{
+    const t=e.target;if(!t.dataset||t.dataset.vk===undefined||!vaultOpen())return;
+    const r=VROWS[+t.dataset.vi];if(!r)return;
+    r[t.dataset.vk]=t.value;
+    await vaultStore();
+    if(t.dataset.vk==="url")renderVault();
+  });
+  vb.addEventListener("keydown",e=>{
+    if(e.key==="Enter"&&e.target.id==="vPass"){e.preventDefault();const b=document.getElementById("vUnlock");if(b)b.click();}
+  });
+})();
+
 /* England & Wales bank holidays, computed for any year (with weekend substitute days) */
 function easterSunday(y){
   const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),
@@ -2452,6 +2759,23 @@ function embeddedState(){
     return (j&&j.holdings)?j:null;
   }catch(e){return null;}
 }
+/* scrollspy: highlight the section in view in the sticky nav */
+(function(){
+  if(typeof IntersectionObserver==="undefined"||!document.querySelectorAll)return;
+  const links=Array.prototype.slice.call(document.querySelectorAll(".navbar nav a[href^='#']")||[]);
+  if(!links.length)return;
+  const map={};links.forEach(a=>{map[a.getAttribute("href").slice(1)]=a;});
+  const obs=new IntersectionObserver(es=>{
+    es.forEach(en=>{
+      if(en.isIntersecting){
+        links.forEach(a=>a.classList.remove("active"));
+        const a=map[en.target.id];if(a)a.classList.add("active");
+      }
+    });
+  },{rootMargin:"-20% 0px -65% 0px"});
+  Object.keys(map).forEach(id=>{const s=document.getElementById(id);if(s)obs.observe(s);});
+})();
+
 (async function init(){
   const saved=await persistLoad();
   const emb=embeddedState();
